@@ -31,6 +31,28 @@ Launch the app — it sits in your menu bar as **⌘C**. That's it.
 - **Trailing space padding** — terminal copy pads lines to fixed width with spaces. If 50%+ of lines have ≥3 trailing spaces, it strips them.
 - **Leading 2-space pattern** — Claude response text uses consistent 2-space indent. If 60%+ of lines match, it strips the indent.
 
+**Box-drawing tables** become one bullet line per row, so they paste cleanly into chat apps where column alignment breaks (Slack, especially with CJK text):
+
+```
+┌────────┬────────┬───────┐
+│ metric │ before │ after │
+├────────┼────────┼───────┤
+│ p50    │ 12ms   │ 9ms   │
+├────────┼────────┼───────┤
+│ p99    │ 80ms   │ 41ms  │
+└────────┴────────┴───────┘
+```
+
+```
+• p50: before 12ms, after 9ms
+• p99: before 80ms, after 41ms
+```
+
+- Header names label each value; a 2-column table becomes `• key: value`
+- Cells wrapped onto several lines are merged back into one row
+- Single-column frames such as the welcome box, and tables inside ``` code blocks, are left unchanged
+- Tables are converted even when neither detection path matches; the rest of the text is then left as copied
+
 ## Build from source
 
 ```bash
